@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevCmdMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devCmdResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevCmdEntity">
+        <result column="cmd_id" property="cmdId"/>
+        <result column="cmd_name" property="cmdName"/>
+        <result column="cmd_label" property="cmdLabel"/>
+        <result column="is_async" property="isAsync"/>
+        <result column="is_required" property="isRequired"/>
+        <result column="data_infos" property="dataInfos"/>
+        <result column="in_param" property="inParam"/>
+        <result column="out_param" property="outParam"/>
+        <result column="dev_id" property="devId"/>
+        <result column="dev_type" property="devType"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="cmd_status" property="cmdStatus"/>
+    </resultMap>
+
+
+    <select id="selectDevCmdPage" resultMap="devCmdResultMap">
+        select * from dev_cmd where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevCmd" resultType="com.liuchuan.iot.dev.excel.DevCmdExcel">
+        SELECT * FROM dev_cmd ${ew.customSqlSegment}
+    </select>
+
+</mapper>

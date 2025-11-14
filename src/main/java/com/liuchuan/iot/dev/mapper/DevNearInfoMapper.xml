@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevNearInfoMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devNearInfoResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevNearInfoEntity">
+        <result column="dev_id" property="devId"/>
+        <result column="dev_api_code" property="devApiCode"/>
+        <result column="dev_name" property="devName"/>
+        <result column="device_type" property="deviceType"/>
+        <result column="device_model" property="deviceModel"/>
+        <result column="dev_code" property="devCode"/>
+        <result column="device_status" property="deviceStatus"/>
+        <result column="work_status" property="workStatus"/>
+        <result column="device_label" property="deviceLabel"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="product_id" property="productId"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="product_name" property="productName"/>
+        <result column="last_data" property="lastData"/>
+        <result column="last_msgtime" property="lastMsgtime"/>
+        <result column="last_alarminfo" property="lastAlarminfo"/>
+        <result column="last_workorder" property="lastWorkorder"/>
+        <result column="maintenance_date" property="maintenanceDate"/>
+        <result column="last_patrol" property="lastPatrol"/>
+    </resultMap>
+
+
+    <select id="selectDevNearInfoPage" resultMap="devNearInfoResultMap">
+        select * from dev_near_info where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevNearInfo" resultType="com.liuchuan.iot.dev.excel.DevNearInfoExcel">
+        SELECT * FROM dev_near_info ${ew.customSqlSegment}
+    </select>
+
+</mapper>

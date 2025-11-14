@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevFuncMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devFuncResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevFuncEntity">
+        <result column="func_id" property="funcId"/>
+        <result column="func_name" property="funcName"/>
+        <result column="func_label" property="funcLabel"/>
+        <result column="func_type" property="funcType"/>
+        <result column="is_required" property="isRequired"/>
+        <result column="func_infos" property="funcInfos"/>
+        <result column="data_param" property="dataParam"/>
+        <result column="dev_id" property="devId"/>
+        <result column="dev_type" property="devType"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="func_status" property="funcStatus"/>
+        <result column="data_type" property="dataType"/>
+        <result column="event_type" property="eventType"/>
+        <result column="out_param" property="outParam"/>
+        <result column="is_async" property="isAsync"/>
+        <result column="data_right" property="dataRight"/>
+    </resultMap>
+
+
+    <select id="selectDevFuncPage" resultMap="devFuncResultMap">
+        select * from dev_func where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevFunc" resultType="com.liuchuan.iot.dev.excel.DevFuncExcel">
+        SELECT * FROM dev_func ${ew.customSqlSegment}
+    </select>
+
+</mapper>

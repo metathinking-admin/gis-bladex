@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevLinkMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devLinkResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevLinkEntity">
+        <result column="link_id" property="linkId"/>
+        <result column="link_name" property="linkName"/>
+        <result column="link_type" property="linkType"/>
+        <result column="link_param" property="linkParam"/>
+        <result column="dev_type" property="devType"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="dev_id" property="devId"/>
+    </resultMap>
+
+
+    <select id="selectDevLinkPage" resultMap="devLinkResultMap">
+        select * from dev_link where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevLink" resultType="com.liuchuan.iot.dev.excel.DevLinkExcel">
+        SELECT * FROM dev_link ${ew.customSqlSegment}
+    </select>
+
+</mapper>

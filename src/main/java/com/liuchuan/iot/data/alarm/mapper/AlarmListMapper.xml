@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.data.alarm.mapper.AlarmListMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="alarmListResultMap" type="com.liuchuan.iot.data.alarm.pojo.entity.AlarmListEntity">
+        <result column="alarm_id" property="alarmId"/>
+        <result column="alarmtype_id" property="alarmtypeId"/>
+        <result column="alarm_type" property="alarmType"/>
+        <result column="alarm_status" property="alarmStatus"/>
+        <result column="alarm_info" property="alarmInfo"/>
+        <result column="alarm_time" property="alarmTime"/>
+        <result column="alarm_data" property="alarmData"/>
+        <result column="dev_id" property="devId"/>
+        <result column="dev_code" property="devCode"/>
+        <result column="cs_id" property="csId"/>
+        <result column="product_id" property="productId"/>
+        <result column="org_id" property="orgId"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+
+    <select id="selectAlarmListPage" resultMap="alarmListResultMap">
+        select * from alarm_list where is_deleted = 0
+    </select>
+
+
+    <select id="exportAlarmList" resultType="com.liuchuan.iot.data.alarm.excel.AlarmListExcel">
+        SELECT * FROM alarm_list ${ew.customSqlSegment}
+    </select>
+
+</mapper>

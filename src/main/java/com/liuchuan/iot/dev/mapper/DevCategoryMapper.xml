@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevCategoryMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devCategoryResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevCategoryEntity">
+        <result column="category_id" property="categoryId"/>
+        <result column="category_code" property="categoryCode"/>
+        <result column="category_name" property="categoryName"/>
+        <result column="category_trade" property="categoryTrade"/>
+        <result column="category_scene" property="categoryScene"/>
+        <result column="category_image" property="categoryImage"/>
+        <result column="publish_status" property="publishStatus"/>
+        <result column="order_num" property="orderNum"/>
+        <result column="description" property="description"/>
+        <result column="others" property="others"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+    <resultMap id="devCategoryResultMap1" type="com.liuchuan.iot.dev.pojo.entity.DevCategoryEntity">
+        <result column="category_id" property="id"/>
+        <result column="category_code" property="categoryCode"/>
+        <result column="category_name" property="categoryName"/>
+    </resultMap>
+    <select id="selectDevCategoryPage" resultMap="devCategoryResultMap">
+        select * from dev_category where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevCategory" resultType="com.liuchuan.iot.dev.excel.DevCategoryExcel">
+        SELECT * FROM dev_category ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectNameByID" resultType="java.lang.String">
+        select category_name from dev_category where category_id = #{id}
+    </select>
+
+</mapper>

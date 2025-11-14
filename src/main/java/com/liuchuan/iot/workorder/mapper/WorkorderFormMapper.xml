@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.workorder.mapper.WorkorderFormMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="workorderFormResultMap" type="com.liuchuan.iot.workorder.pojo.entity.WorkorderFormEntity">
+        <result column="form_id" property="formId"/>
+        <result column="flow_id" property="flowId"/>
+        <result column="task_code" property="taskCode"/>
+        <result column="flow_code" property="flowCode"/>
+        <result column="form_data" property="formData"/>
+        <result column="form_infos" property="formInfos"/>
+        <result column="dev_id" property="devId"/>
+        <result column="order_id" property="orderId"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+
+    <select id="selectWorkorderFormPage" resultMap="workorderFormResultMap">
+        select * from workorder_form where is_deleted = 0
+    </select>
+
+
+    <select id="exportWorkorderForm" resultType="com.liuchuan.iot.workorder.excel.WorkorderFormExcel">
+        SELECT * FROM workorder_form ${ew.customSqlSegment}
+    </select>
+
+</mapper>

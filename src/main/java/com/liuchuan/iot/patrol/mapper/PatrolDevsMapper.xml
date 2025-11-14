@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.patrol.mapper.PatrolDevsMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="patrolDevsResultMap" type="com.liuchuan.iot.patrol.pojo.entity.PatrolDevsEntity">
+        <result column="patrol_devs_id" property="patrolDevsId"/>
+        <result column="dev_id" property="devId"/>
+        <result column="dev_code" property="devCode"/>
+        <result column="plan_id" property="planId"/>
+        <result column="dev_name" property="devName"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+
+    <select id="selectPatrolDevsPage" resultMap="patrolDevsResultMap">
+        select * from patrol_devs where is_deleted = 0
+    </select>
+
+
+    <select id="exportPatrolDevs" resultType="com.liuchuan.iot.patrol.excel.PatrolDevsExcel">
+        SELECT * FROM patrol_devs ${ew.customSqlSegment}
+    </select>
+
+</mapper>

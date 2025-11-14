@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevProductMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devProductResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevProductEntity">
+        <result column="product_id" property="id"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_code" property="productCode"/>
+        <result column="product_key" property="productKey"/>
+        <result column="product_image" property="productImage"/>
+        <result column="device_type" property="deviceType"/>
+        <result column="protocol_id" property="protocolId"/>
+        <result column="network" property="network"/>
+        <result column="data_format" property="dataFormat"/>
+        <result column="data_status" property="dataStatus"/>
+        <result column="is_register" property="isRegister"/>
+        <result column="cs_id" property="csId"/>
+        <result column="product_model" property="productModel"/>
+        <result column="product_info" property="productInfo"/>
+        <result column="specification" property="specification"/>
+        <result column="product_param" property="productParam"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="maintenance" property="maintenance"/>
+    </resultMap>
+    <resultMap id="devProductResultMap1" type="com.liuchuan.iot.dev.pojo.entity.DevProductEntity">
+        <result column="product_id" property="id"/>
+        <result column="product_name" property="productName"/>
+        <result column="product_code" property="productCode"/>
+        <result column="product_key" property="productKey"/>
+        <result column="product_image" property="productImage"/>
+        <result column="device_type" property="deviceType"/>
+        <result column="protocol_id" property="protocolId"/>
+        <result column="network" property="network"/>
+        <result column="data_format" property="dataFormat"/>
+        <result column="data_status" property="dataStatus"/>
+        <result column="is_register" property="isRegister"/>
+        <result column="cs_id" property="csId"/>
+        <result column="product_model" property="productModel"/>
+        <result column="product_info" property="productInfo"/>
+        <result column="specification" property="specification"/>
+        <result column="product_param" property="productParam"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+        <result column="category_id" property="categoryId"/>
+        <result column="maintenance" property="maintenance"/>
+        <association property="categoryName"
+                     select="com.liuchuan.iot.dev.mapper.DevCategoryMapper.selectNameByID" column="category_id">
+        </association>
+        <association property="csName"
+                     select="com.liuchuan.iot.dev.mapper.DevCsMapper.selectNameByID" column="cs_id">
+        </association>
+    </resultMap>
+
+    <select id="selectDevProductPage" resultMap="devProductResultMap1">
+        select * from dev_product
+            <where>
+                is_deleted = 0
+                 <if test="devProduct.productCode!='' and devProduct.productCode!=null ">
+                     product_code=#{devProduct.productCode}
+                 </if>
+                <if test="devProduct.productName!='' and devProduct.productName!=null ">
+                    product_name=#{devProduct.productName}
+                </if>
+                <if test="devProduct.categoryId !=null ">
+                    category_id=#{devProduct.categoryId}
+                </if>
+                <if test="devProduct.csId!=null ">
+                    cs_id=#{devProduct.csId}
+                </if>
+
+    </where>
+    </select>
+
+
+    <select id="exportDevProduct" resultType="com.liuchuan.iot.dev.excel.DevProductExcel">
+        SELECT * FROM dev_product ${ew.customSqlSegment}
+    </select>
+
+    <select id="selectNameByID" resultType="java.lang.String">
+        select product_name from dev_product where product_id = #{id}
+    </select>
+</mapper>

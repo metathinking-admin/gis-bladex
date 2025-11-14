@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.liuchuan.iot.dev.mapper.DevJsonMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="devJsonResultMap" type="com.liuchuan.iot.dev.pojo.entity.DevJsonEntity">
+        <result column="json_id" property="jsonId"/>
+        <result column="json_data" property="jsonData"/>
+        <result column="dev_id" property="devId"/>
+        <result column="dev_type" property="devType"/>
+        <result column="tenant_id" property="tenantId"/>
+        <result column="create_user" property="createUser"/>
+        <result column="create_dept" property="createDept"/>
+        <result column="create_time" property="createTime"/>
+        <result column="update_user" property="updateUser"/>
+        <result column="update_time" property="updateTime"/>
+        <result column="status" property="status"/>
+        <result column="is_deleted" property="isDeleted"/>
+    </resultMap>
+
+
+    <select id="selectDevJsonPage" resultMap="devJsonResultMap">
+        select * from dev_json where is_deleted = 0
+    </select>
+
+
+    <select id="exportDevJson" resultType="com.liuchuan.iot.dev.excel.DevJsonExcel">
+        SELECT * FROM dev_json ${ew.customSqlSegment}
+    </select>
+
+</mapper>
